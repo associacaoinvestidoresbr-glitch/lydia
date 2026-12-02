@@ -4,17 +4,13 @@ import { useEffect, useState, useTransition } from "react";
 import { useRouter } from "next/navigation";
 import { createClient } from "@/lib/supabase/client";
 import { criarMovimentacao } from "@/lib/actions/movimentacoes";
+
 type Emprestimo = { id: string; rotulo: string };
 type Categoria = { id: string; nome: string };
 
-export default function NovaMovimentacaoPage({
-  params,
-}: {
-  contaId: string;
-}) {
+export default function NovaMovimentacaoFormulario({ contaId }: { contaId: string }) {
   const router = useRouter();
   const supabase = createClient();
-  
   const [emprestimos, setEmprestimos] = useState<Emprestimo[]>([]);
   const [categorias, setCategorias] = useState<Categoria[]>([]);
   const [tipo, setTipo] = useState<"entrada" | "saida">("saida");
@@ -22,10 +18,6 @@ export default function NovaMovimentacaoPage({
   const [repetirMeses, setRepetirMeses] = useState("1");
   const [erro, setErro] = useState<string | null>(null);
   const [pending, startTransition] = useTransition();
-
-  useEffect(() => {
-    
-  }, [params]);
 
   useEffect(() => {
     async function carregarEmprestimos() {
@@ -128,14 +120,7 @@ export default function NovaMovimentacaoPage({
           <div className="border rounded p-3 bg-slate-50">
             <label className="block text-sm font-medium mb-1">Repetir esta despesa?</label>
             <div className="flex items-center gap-2">
-              <input
-                type="number"
-                min={1}
-                max={60}
-                value={repetirMeses}
-                onChange={(e) => setRepetirMeses(e.target.value)}
-                className="w-20 border rounded px-2 py-1 text-sm"
-              />
+              <input type="number" min={1} max={60} value={repetirMeses} onChange={(e) => setRepetirMeses(e.target.value)} className="w-20 border rounded px-2 py-1 text-sm" />
               <span className="text-sm text-slate-600">mês(es)</span>
             </div>
             <p className="text-xs text-slate-500 mt-1">
@@ -171,6 +156,3 @@ export default function NovaMovimentacaoPage({
     </div>
   );
 }
-
-
-
