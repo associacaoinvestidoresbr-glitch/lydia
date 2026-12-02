@@ -95,8 +95,8 @@ export default function CategoriasClient({
       {erro && <p className="text-sm text-red-600">{erro}</p>}
 
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-        <Secao titulo="Entradas" lista={entradas} onToggle={alternarAtivo} />
-        <Secao titulo="Saídas" lista={saidas} onToggle={alternarAtivo} />
+        <Secao titulo="Entradas" lista={entradas} onToggle={alternarAtivo} podeEditar={podeEditar} />
+        <Secao titulo="Saídas" lista={saidas} onToggle={alternarAtivo} podeEditar={podeEditar} />
       </div>
     </div>
   );
@@ -134,4 +134,5 @@ function Secao({ titulo, lista, onToggle, podeEditar }: {
     </div>
   );
 }
+
 

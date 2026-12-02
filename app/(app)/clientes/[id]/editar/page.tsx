@@ -1,6 +1,7 @@
-﻿import { createClient } from "@/lib/supabase/server";
+﻿import { Suspense } from "react";
+import { createClient } from "@/lib/supabase/server";
 import { notFound } from "next/navigation";
-import ClienteEditarClient from "./cliente-editar-client";
+import Formulario from "./formulario";
 
 export const instant = false;
 
@@ -26,6 +27,9 @@ export default async function EditarClientePage({
     .eq("cliente_id", id)
     .order("criado_em");
 
-  return <ClienteEditarClient cliente={cliente} referenciasIniciais={referencias ?? []} />;
+  return (
+    <Suspense fallback={<p className="p-6 text-slate-500">Carregando formulário...</p>}>
+      <Formulario cliente={cliente} referenciasIniciais={referencias ?? []} />
+    </Suspense>
+  );
 }
-

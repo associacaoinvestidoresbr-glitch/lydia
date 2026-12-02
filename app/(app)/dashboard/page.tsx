@@ -121,10 +121,12 @@ export default async function DashboardPage() {
               <p className="text-sm text-slate-500">Nenhuma parcela atrasada.</p>
             ) : (
               <ul className="divide-y text-sm">
-                {atrasados.map((e) => (
-                  <li key={e.id} className="py-2 flex justify-between items-center">
-                    <span className="text-slate-600">Venc. {e.data_vencimento}</span>
-                    <span className="font-mono text-red-700">{fmt(Number(e.valor_total_a_pagar))}</span>
+                {atrasados.map((p) => (
+                  <li key={p.id} className="py-2 flex justify-between items-center">
+                    <Link href={`/emprestimos/${p.emprestimo_id}`} className="text-slate-600 hover:text-indigo-600">
+                      Parcela {p.numero} — venc. {new Date(p.data_vencimento + "T00:00:00").toLocaleDateString("pt-BR")}
+                    </Link>
+                    <span className="font-mono text-red-700">{fmt(Number(p.valor) - Number(p.valor_pago))}</span>
                   </li>
                 ))}
               </ul>
@@ -143,10 +145,12 @@ export default async function DashboardPage() {
               <p className="text-sm text-slate-500">Nenhuma parcela vencendo nos próximos 7 dias.</p>
             ) : (
               <ul className="divide-y text-sm">
-                {vencendo7.map((e) => (
-                  <li key={e.id} className="py-2 flex justify-between items-center">
-                    <span className="text-slate-600">Venc. {e.data_vencimento}</span>
-                    <span className="font-mono text-slate-800">{fmt(Number(e.valor_total_a_pagar))}</span>
+                {vencendo7.map((p) => (
+                  <li key={p.id} className="py-2 flex justify-between items-center">
+                    <Link href={`/emprestimos/${p.emprestimo_id}`} className="text-slate-600 hover:text-indigo-600">
+                      Parcela {p.numero} — venc. {new Date(p.data_vencimento + "T00:00:00").toLocaleDateString("pt-BR")}
+                    </Link>
+                    <span className="font-mono text-slate-800">{fmt(Number(p.valor) - Number(p.valor_pago))}</span>
                   </li>
                 ))}
               </ul>
@@ -186,6 +190,7 @@ function CardIndicador({
     </Card>
   );
 }
+
 
 
 

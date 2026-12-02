@@ -1,16 +1,9 @@
-﻿import { getPerfilUsuario } from "@/lib/perfil";
+﻿import Link from "next/link";
 import { redirect } from "next/navigation";
-
-// dentro da função:
-const perfil = await getPerfilUsuario();
-if (perfil?.papel === "visualizador_compacto") redirect("/dashboard");
-
-import Link from "next/link";
 import { createClient } from "@/lib/supabase/server";
 import { Card, BotaoLink, EmptyState } from "@/components/ui";
 import { Plus, Landmark } from "lucide-react";
 import { getPerfilUsuario } from "@/lib/perfil";
-import { redirect } from "next/navigation";
 
 export const instant = false;
 
@@ -18,10 +11,11 @@ const fmt = (n: number) =>
   n.toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
 
 export default async function ContasPage() {
-  const supabase = await createClient();
   const perfil = await getPerfilUsuario();
   if (perfil?.papel === "visualizador_compacto") redirect("/dashboard");
   const podeEditar = perfil?.papel === "administrador";
+
+  const supabase = await createClient();
 
   const { data: contas } = await supabase
     .from("contas")
@@ -116,4 +110,3 @@ export default async function ContasPage() {
     </div>
   );
 }
-

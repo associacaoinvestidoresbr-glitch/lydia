@@ -52,12 +52,13 @@ export default async function RelatoriosPage() {
       <h2 className="text-2xl font-bold mb-6">Relatórios</h2>
       <RelatoriosClient
         jurosDia={jurosDia}
-        pagamentosIniciais={pagamentos ?? []}
-        emprestimosIniciais={emprestimos ?? []}
-        parcelasIniciais={parcelasAbertas ?? []}
-        contasIniciais={contas ?? []}
-        movimentacoesIniciais={movs ?? []}
+        pagamentosIniciais={(pagamentos ?? []) as any}
+        emprestimosIniciais={(emprestimos ?? []) as any}
+        parcelasIniciais={(parcelasAbertas ?? []) as any}
+        contasIniciais={(contas ?? []) as any}
+        movimentacoesIniciais={(movs ?? []) as any}
       />
     </div>
   );
 }
+

@@ -28,7 +28,7 @@ const STATUS_COR: Record<string, string> = {
   reprovado: "red",
 };
 
-export default function ClientesTabs({ clientes }: { clientes: Cliente[] }) {
+export default function ClientesTabs({ clientes, podeEditar = true }: { clientes: Cliente[]; podeEditar?: boolean }) {
   const [aba, setAba] = useState<"todos" | "analises">("todos");
   const [filtro, setFiltro] = useState<string>("todos");
 
@@ -142,3 +142,4 @@ export default function ClientesTabs({ clientes }: { clientes: Cliente[] }) {
     </div>
   );
 }
+

@@ -28,7 +28,7 @@ export async function pagarParcela(
 
   const { data: parcela } = await supabase
     .from("parcelas")
-    .select("id, emprestimo_id, valor, valor_pago, data_vencimento, status")
+    .select("id, emprestimo_id, numero, valor, valor_pago, data_vencimento, status")
     .eq("id", parcelaId)
     .single();
 
@@ -107,3 +107,4 @@ export async function pagarParcela(
   revalidatePath("/dashboard");
   return { ok: true };
 }
+

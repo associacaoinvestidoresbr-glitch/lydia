@@ -4,6 +4,8 @@ import { notFound } from "next/navigation";
 import AnexosGenerico from "../../../../anexos-generico";
 import { getPerfilUsuario } from "@/lib/perfil";
 
+export const instant = false;
+
 const fmt = (n: number) =>
   n.toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
 
@@ -76,6 +78,7 @@ function Linha({ label, valor }: { label: string; valor: string | null }) {
     </div>
   );
 }
+
 
 
 
