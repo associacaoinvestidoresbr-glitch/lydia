@@ -16,9 +16,13 @@ export default async function AppLayout({
 
   if (!user) redirect("/auth/login");
 
-  // Lê o papel diretamente do app_metadata (incluído no JWT)
-  const papel = (user.app_metadata?.role as string) ?? "visualizador";
-  const nome = user.email ?? "";
+  const { data: perfil } = await supabase
+    .from("perfis")
+    .select("nome, papel")
+    .eq("id", user.id)
+    .single();
+
+  const papel = perfil?.papel ?? "visualizador";
 
   const itens = [
     { href: "/dashboard", label: "Dashboard", icone: "dashboard" },
@@ -44,7 +48,7 @@ export default async function AppLayout({
     <div className="flex min-h-screen bg-slate-50">
       <MenuLateral
         itens={itens}
-        usuarioNome={nome}
+        usuarioNome={perfil?.nome ?? user.email ?? ""}
         usuarioPapel={papelLabel}
       />
       <main className="flex-1 p-4 md:p-8 overflow-auto">{children}</main>
