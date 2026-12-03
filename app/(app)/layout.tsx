@@ -2,7 +2,7 @@
 import { redirect } from "next/navigation";
 import MenuLateral from "./menu-lateral";
 
-export const dynamic = 'force-dynamic';
+export const instant = false;
 
 export default async function AppLayout({
   children,
