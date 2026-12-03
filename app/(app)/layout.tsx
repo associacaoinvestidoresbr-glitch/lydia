@@ -16,28 +16,21 @@ export default async function AppLayout({
 
   if (!user) redirect("/auth/login");
 
-  const { data: perfil } = await supabase
-    .from("perfis")
-    .select("nome, papel")
-    .eq("id", user.id)
-    .single();
+  // Lê o papel diretamente do app_metadata (incluído no JWT)
+  const papel = (user.app_metadata?.role as string) ?? "visualizador";
+  const nome = user.email ?? "";
 
-  const papel = perfil?.papel ?? "visualizador";
-
-  // Itens base (todos veem)
   const itens = [
     { href: "/dashboard", label: "Dashboard", icone: "dashboard" },
     { href: "/clientes", label: "Clientes", icone: "clientes" },
     { href: "/emprestimos", label: "Empréstimos", icone: "emprestimos" },
   ];
 
-  // Contas e Categorias: admin e visualizador (não o compacto)
   if (papel !== "visualizador_compacto") {
     itens.push({ href: "/contas", label: "Contas", icone: "contas" });
     itens.push({ href: "/categorias", label: "Categorias", icone: "categorias" });
   }
 
-  // Relatórios: todos veem
   itens.push({ href: "/relatorios", label: "Relatórios", icone: "relatorios" });
 
   const papelLabel =
@@ -51,11 +44,10 @@ export default async function AppLayout({
     <div className="flex min-h-screen bg-slate-50">
       <MenuLateral
         itens={itens}
-        usuarioNome={perfil?.nome ?? user.email ?? ""}
+        usuarioNome={nome}
         usuarioPapel={papelLabel}
       />
       <main className="flex-1 p-4 md:p-8 overflow-auto">{children}</main>
     </div>
   );
 }
-
