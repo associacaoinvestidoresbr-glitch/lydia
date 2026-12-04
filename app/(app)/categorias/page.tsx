@@ -1,9 +1,7 @@
-﻿import { createClient } from "@/lib/supabase/server";
+import { createClient } from "@/lib/supabase/server";
 import CategoriasClient from "./categorias-client";
 import { getPerfilUsuario } from "@/lib/perfil";
 import { redirect } from "next/navigation";
-
-export const instant = false;
 
 export default async function CategoriasPage() {
   const supabase = await createClient();

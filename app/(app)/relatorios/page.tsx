@@ -1,8 +1,6 @@
-﻿import { createClient } from "@/lib/supabase/server";
+import { createClient } from "@/lib/supabase/server";
 import RelatoriosClient from "./relatorios-client";
 import { getJurosAtrasoDia } from "@/lib/juros";
-
-export const instant = false;
 
 export default async function RelatoriosPage() {
   const supabase = await createClient();

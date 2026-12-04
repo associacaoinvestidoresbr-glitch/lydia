@@ -1,7 +1,5 @@
-﻿import { Suspense } from "react";
+import { Suspense } from "react";
 import Formulario from "./formulario";
-
-export const instant = false;
 
 export default function NovoClientePage() {
   return (

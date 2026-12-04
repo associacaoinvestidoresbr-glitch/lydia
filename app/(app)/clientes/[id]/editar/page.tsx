@@ -1,9 +1,7 @@
-﻿import { Suspense } from "react";
+import { Suspense } from "react";
 import { createClient } from "@/lib/supabase/server";
 import { notFound } from "next/navigation";
 import Formulario from "./formulario";
-
-export const instant = false;
 
 export default async function EditarClientePage({
   params,

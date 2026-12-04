@@ -1,11 +1,9 @@
-﻿import Link from "next/link";
+import Link from "next/link";
 import { createClient } from "@/lib/supabase/server";
 import { BotaoLink } from "@/components/ui";
 import { UserPlus } from "lucide-react";
 import ClientesTabs from "./clientes-tabs";
 import { getPerfilUsuario } from "@/lib/perfil";
-
-export const instant = false;
 
 export default async function ClientesPage() {
   const supabase = await createClient();

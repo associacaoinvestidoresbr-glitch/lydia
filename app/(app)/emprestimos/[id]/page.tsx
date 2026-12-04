@@ -1,4 +1,4 @@
-﻿import Link from "next/link";
+import Link from "next/link";
 import { createClient } from "@/lib/supabase/server";
 import { notFound } from "next/navigation";
 import AcoesEmprestimo from "./acoes";
@@ -8,8 +8,6 @@ import { getJurosAtrasoDia, calcularJurosAtraso } from "@/lib/juros";
 import { Card, CardBody, Badge } from "@/components/ui";
 import { ArrowLeft, Wallet, TrendingUp, Percent, Calendar, AlertTriangle, Clock } from "lucide-react";
 import { getPerfilUsuario } from "@/lib/perfil";
-
-export const instant = false;
 
 const fmt = (n: number) => n.toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
 

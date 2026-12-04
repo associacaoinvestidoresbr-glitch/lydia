@@ -1,10 +1,8 @@
-﻿import Link from "next/link";
+import Link from "next/link";
 import { createClient } from "@/lib/supabase/server";
 import { Card, BotaoLink, EmptyState, Badge } from "@/components/ui";
 import { Plus } from "lucide-react";
 import { getPerfilUsuario } from "@/lib/perfil";
-
-export const instant = false;
 
 const fmt = (n: number) =>
   n.toLocaleString("pt-BR", { style: "currency", currency: "BRL" });

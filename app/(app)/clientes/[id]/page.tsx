@@ -1,4 +1,4 @@
-﻿import Link from "next/link";
+import Link from "next/link";
 import { createClient } from "@/lib/supabase/server";
 import { notFound } from "next/navigation";
 import AnexosGenerico from "../../anexos-generico";
@@ -6,8 +6,6 @@ import AnaliseCliente from "./analise";
 import { Card, CardBody, Badge, BotaoLink } from "@/components/ui";
 import { ArrowLeft, MapPin, User, Phone, Wallet, Building2, ShieldAlert, Clock } from "lucide-react";
 import { getPerfilUsuario } from "@/lib/perfil";
-
-export const instant = false;
 
 const fmt = (n: number) => n.toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
 

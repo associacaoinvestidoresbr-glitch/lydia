@@ -1,9 +1,7 @@
-﻿import Link from "next/link";
+import Link from "next/link";
 import { createClient } from "@/lib/supabase/server";
 import { Card, CardBody, Badge } from "@/components/ui";
 import { TrendingUp, TrendingDown, Wallet, Clock, AlertTriangle, CalendarClock } from "lucide-react";
-
-export const instant = false;
 
 const fmt = (n: number) =>
   n.toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
