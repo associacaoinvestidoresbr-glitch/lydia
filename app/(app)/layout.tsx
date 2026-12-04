@@ -1,4 +1,4 @@
-import { createClient } from "@/lib/supabase/server";
+﻿import { createClient } from "@/lib/supabase/server";
 import { redirect } from "next/navigation";
 import MenuLateral from "./menu-lateral";
 
@@ -34,6 +34,7 @@ export default async function AppLayout({
   }
 
   itens.push({ href: "/relatorios", label: "Relatórios", icone: "relatorios" });
+  itens.push({ href: "/quem-somos", label: "Quem Somos", icone: "quem-somos" });
 
   const papelLabel =
     papel === "administrador"
