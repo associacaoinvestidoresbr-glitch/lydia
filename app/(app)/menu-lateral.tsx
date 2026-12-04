@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { createClient } from "@/lib/supabase/client";
+import { useTheme } from "next-themes";
 import {
   LayoutDashboard,
   Users,
@@ -14,6 +15,8 @@ import {
   LogOut,
   PanelLeftClose,
   PanelLeftOpen,
+  Sun,
+  Moon,
   type LucideIcon,
 } from "lucide-react";
 
@@ -27,6 +30,32 @@ const ICONES: Record<string, LucideIcon> = {
 };
 
 const CHAVE = "menu-recolhido";
+
+function BotaoTema({ recolhido }: { recolhido: boolean }) {
+  const { resolvedTheme, setTheme } = useTheme();
+  const [montado, setMontado] = useState(false);
+  useEffect(() => setMontado(true), []);
+
+  const escuro = !montado || resolvedTheme === "dark";
+  const rotulo = escuro ? "Tema claro" : "Tema escuro";
+  const Icone = escuro ? Sun : Moon;
+
+  return (
+    <button
+      onClick={() => setTheme(escuro ? "light" : "dark")}
+      title={rotulo}
+      aria-label={rotulo}
+      className={
+        recolhido
+          ? "p-2 rounded-md text-slate-400 hover:text-white hover:bg-slate-800 transition-colors"
+          : "flex items-center gap-2 text-xs text-slate-400 hover:text-white transition-colors"
+      }
+    >
+      <Icone size={recolhido ? 18 : 14} />
+      {!recolhido && rotulo}
+    </button>
+  );
+}
 
 export default function MenuLateral({
   itens,
@@ -68,7 +97,7 @@ export default function MenuLateral({
     <aside
       className={`${
         recolhido ? "w-16" : "w-60"
-      } shrink-0 sticky top-0 h-screen bg-slate-900 text-slate-100 flex flex-col overflow-hidden transition-[width] duration-200 ease-in-out`}
+      } shrink-0 sticky top-0 h-screen bg-slate-900 border-r border-slate-800 text-slate-100 flex flex-col overflow-hidden transition-[width] duration-200 ease-in-out`}
     >
       <div
         className={`flex items-center h-[72px] border-b border-slate-800 ${
@@ -115,8 +144,10 @@ export default function MenuLateral({
         })}
       </nav>
 
-      <div className={`border-t border-slate-800 ${recolhido ? "p-3 flex justify-center" : "p-4"}`}>
+      <div className={`border-t border-slate-800 ${recolhido ? "p-3 flex flex-col items-center gap-1" : "p-4"}`}>
         {recolhido ? (
+          <>
+          <BotaoTema recolhido />
           <button
             onClick={handleLogout}
             title={`Sair (${usuarioNome})`}
@@ -125,16 +156,20 @@ export default function MenuLateral({
           >
             <LogOut size={18} />
           </button>
+          </>
         ) : (
           <div className="whitespace-nowrap">
             <p className="text-sm font-medium truncate">{usuarioNome}</p>
             <p className="text-xs text-slate-400">{usuarioPapel}</p>
-            <button
-              onClick={handleLogout}
-              className="mt-3 flex items-center gap-2 text-xs text-slate-400 hover:text-white transition-colors"
-            >
-              <LogOut size={14} /> Sair
-            </button>
+            <div className="mt-3 flex items-center justify-between">
+              <button
+                onClick={handleLogout}
+                className="flex items-center gap-2 text-xs text-slate-400 hover:text-white transition-colors"
+              >
+                <LogOut size={14} /> Sair
+              </button>
+              <BotaoTema recolhido={false} />
+            </div>
           </div>
         )}
       </div>

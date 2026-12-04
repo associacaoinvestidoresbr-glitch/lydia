@@ -1,10 +1,19 @@
 @import "tailwindcss";
 
+/* Variante "dark:" controlada pela classe .dark (next-themes) */
+@custom-variant dark (&:where(.dark, .dark *));
+
 :root {
   --background: #f8fafc;
   --foreground: #0f172a;
   --brand: #4f46e5;
   --brand-dark: #4338ca;
+}
+
+.dark {
+  --background: #0b1120;
+  --foreground: #e2e8f0;
+  color-scheme: dark;
 }
 
 body {
@@ -17,3 +26,73 @@ body {
 ::-webkit-scrollbar { width: 8px; height: 8px; }
 ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 4px; }
 ::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+.dark ::-webkit-scrollbar-thumb { background: #334155; }
+.dark ::-webkit-scrollbar-thumb:hover { background: #475569; }
+
+/* =====================================================================
+   TEMA ESCURO da area de conteudo (<main>).
+   As paginas usam cores fixas (bg-white, text-slate-900...). Em vez de
+   editar cada pagina, estas regras trocam essas cores quando o tema
+   escuro esta ativo. O menu lateral (fora do <main>) nao e afetado.
+   ===================================================================== */
+
+/* Superficies */
+.dark main .bg-white { background-color: #151e2e; }
+.dark main .bg-slate-50 { background-color: #1a2436; }
+.dark main .bg-slate-50\/60 { background-color: rgb(26 36 54 / 0.6); }
+.dark main .bg-slate-100 { background-color: #223047; }
+.dark main .bg-slate-200 { background-color: #2b3a52; }
+.dark main .hover\:bg-slate-50:hover { background-color: #1e2a3f; }
+
+/* Botoes e abas escuros viram indigo no tema escuro */
+.dark main .bg-slate-900 { background-color: #4f46e5; }
+.dark main .border-slate-900 { border-color: #4f46e5; }
+.dark main .hover\:bg-slate-700:hover { background-color: #4338ca; }
+
+/* Textos */
+.dark main .text-slate-900 { color: #f1f5f9; }
+.dark main .text-slate-800 { color: #e2e8f0; }
+.dark main .text-slate-700 { color: #cbd5e1; }
+.dark main .text-slate-600 { color: #a8b3c4; }
+.dark main .text-slate-500 { color: #94a3b8; }
+.dark main .text-slate-400 { color: #7c8aa0; }
+.dark main .hover\:text-slate-800:hover { color: #f1f5f9; }
+
+/* Bordas */
+.dark main .border-slate-100 { border-color: #1f2a3d; }
+.dark main .border-slate-200 { border-color: #263349; }
+.dark main .border-slate-300 { border-color: #334155; }
+.dark main .divide-slate-100 > :not(:last-child) { border-color: #1f2a3d; }
+
+/* Cores de destaque: textos mais claros para ler bem no fundo escuro */
+.dark main .text-red-600 { color: #f87171; }
+.dark main .text-red-700 { color: #fca5a5; }
+.dark main .hover\:text-red-800:hover { color: #fecaca; }
+.dark main .text-emerald-700 { color: #34d399; }
+.dark main .text-green-700 { color: #4ade80; }
+.dark main .text-blue-600 { color: #60a5fa; }
+.dark main .text-blue-700 { color: #93c5fd; }
+.dark main .text-indigo-600 { color: #818cf8; }
+.dark main .text-indigo-700 { color: #a5b4fc; }
+.dark main .hover\:text-indigo-600:hover { color: #a5b4fc; }
+.dark main .hover\:text-indigo-800:hover { color: #c7d2fe; }
+.dark main .text-amber-600 { color: #f59e0b; }
+.dark main .text-amber-700 { color: #fbbf24; }
+.dark main .text-purple-700 { color: #c4b5fd; }
+
+/* Fundos claros de etiquetas e alertas viram tons translucidos */
+.dark main .bg-emerald-100 { background-color: rgb(16 185 129 / 0.15); }
+.dark main .bg-red-100 { background-color: rgb(239 68 68 / 0.15); }
+.dark main .bg-red-50 { background-color: rgb(239 68 68 / 0.1); }
+.dark main .bg-amber-100 { background-color: rgb(245 158 11 / 0.15); }
+.dark main .bg-blue-100 { background-color: rgb(59 130 246 / 0.15); }
+.dark main .bg-indigo-100 { background-color: rgb(99 102 241 / 0.18); }
+.dark main .bg-purple-100 { background-color: rgb(168 85 247 / 0.15); }
+.dark main .border-red-200 { border-color: rgb(239 68 68 / 0.35); }
+
+/* Campos de formulario sem cor definida */
+.dark main :where(input:not([type="checkbox"]):not([type="radio"]), select, textarea) {
+  background-color: #0f1726;
+  color: #e2e8f0;
+}
+.dark main :where(input, textarea)::placeholder { color: #64748b; }

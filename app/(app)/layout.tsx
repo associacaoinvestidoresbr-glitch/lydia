@@ -43,7 +43,7 @@ export default async function AppLayout({
       : "Visualizador";
 
   return (
-    <div className="flex min-h-screen bg-slate-50">
+    <div className="flex min-h-screen">
       <MenuLateral
         itens={itens}
         usuarioNome={perfil?.nome ?? user.email ?? ""}
@@ -53,4 +53,3 @@ export default async function AppLayout({
     </div>
   );
 }
-
